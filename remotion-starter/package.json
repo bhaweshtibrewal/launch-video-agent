@@ -1,0 +1,22 @@
+{
+  "name": "launch-video-remotion-starter",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Renders a launch-video beat sheet (JSON) as kinetic type with the skill's motion defaults.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render LaunchFilm out/launch-film.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

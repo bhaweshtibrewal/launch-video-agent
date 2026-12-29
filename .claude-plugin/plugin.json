@@ -1,0 +1,21 @@
+{
+  "name": "launch-video-agent",
+  "description": "Plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service). Use when someone asks for a launch video, product film, promo reel, demo video, teaser, explainer, trailer, launch directory video, social reel or short ad for a product. Runs intake, recommends a format from a catalogue of 46 video constructions, writes a second-by-second beat sheet, a shot list and an asset list, maps production to the user's own tools (code renderers such as Remotion or HyperFrames, After Effects, Premiere, CapCut, Screen Studio, AI video models or just a phone and a laptop), runs a QA pass and drafts five repost variants.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/launch-video-agent",
+  "repository": "https://github.com/bhaweshtibrewal/launch-video-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "launch video",
+    "product film",
+    "promo reel",
+    "demo video",
+    "teaser",
+    "explainer",
+    "motion design",
+    "remotion"
+  ]
+}

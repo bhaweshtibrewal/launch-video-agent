@@ -1,0 +1,18 @@
+{
+  "title": "Acme Notes launch (fictional example)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "palette": { "background": "#101014", "text": "#F6F3EE", "accent": "#FF6A3D" },
+  "font": "Inter, Helvetica, Arial, sans-serif",
+  "beats": [
+    { "id": 1, "start": 0.0, "end": 1.5, "purpose": "hook", "style": "slam", "text": "14 voice memos.", "sub": "Not one replayed." },
+    { "id": 2, "start": 1.5, "end": 3.5, "purpose": "problem", "style": "word", "text": "The plan is in there somewhere." },
+    { "id": 3, "start": 3.5, "end": 5.5, "purpose": "reveal", "style": "logo", "text": "Acme Notes" },
+    { "id": 4, "start": 5.5, "end": 8.5, "purpose": "feature", "style": "slam", "text": "Memo in.", "sub": "Talk for three minutes." },
+    { "id": 5, "start": 8.5, "end": 11.5, "purpose": "feature", "style": "type", "text": "Note out.", "sub": "Six clean bullets." },
+    { "id": 6, "start": 11.5, "end": 14.0, "purpose": "feature", "style": "word", "text": "Tasks out too." },
+    { "id": 7, "start": 14.0, "end": 17.0, "purpose": "proof", "style": "type", "text": "3:12 memo", "sub": "6 bullets. 3 tasks." },
+    { "id": 8, "start": 17.0, "end": 20.0, "purpose": "cta", "style": "logo", "text": "Acme Notes", "sub": "acme-notes.example" }
+  ]
+}
