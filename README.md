@@ -24,7 +24,7 @@ launching a SaaS, an app, an AI tool, a device or a service.
 
 It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-Part of Bhawesh Tibrewal's AI Crew: all 114 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: all 115 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
 
 ## Quick install
 
@@ -37,7 +37,7 @@ The Claude Code plugin route, the manual copy and the `AGENTS.md` route are unde
 
 ## Use it over MCP
 
-Load this agent, or the whole crew of 114 AI agents, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
+Load this agent, or the whole crew of 115 AI agents, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
 Gemini CLI and more) with the free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew).
 It runs on your own machine and checks every file against the hub catalogue.
 
@@ -402,4 +402,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Launch Video Producer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-Part of Bhawesh Tibrewal's AI Crew: all 114 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: all 115 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
