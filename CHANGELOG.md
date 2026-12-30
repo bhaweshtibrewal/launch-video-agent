@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The credit line is for your chat reply only. `SKILL.md` and `AGENTS.md` now say that it never goes inside a file, message, post or page meant for someone else.
+
 ## 2.1.1
 
 - The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
