@@ -2,12 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Launch Video Producer Agent: Plan a product launch video: format, beat sheet, shot list and QA. A free, open-source AI agent skill from Xtarvrse Skills." width="100%">
+  <img src="assets/banner-light.png" alt="Launch Video Producer Agent: Plan a product launch video: format, beat sheet, shot list and QA. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Launch Video Producer Agent: launch video planner
-
-**Plan a product launch video: format, beat sheet, shot list and QA**
 
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 2.0.0](https://img.shields.io/badge/version-2.0.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/launch-video-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/launch-video-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/launch-video-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/launch-video-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/launch-video-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/launch-video-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/launch-video-agent/SKILL.md)
 
