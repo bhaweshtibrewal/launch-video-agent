@@ -24,7 +24,7 @@ launching a SaaS, an app, an AI tool, a device or a service.
 
 It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-Part of Xtarvrse Skills: all skills at https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: all 114 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
 
 ## Quick install
 
@@ -402,4 +402,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Launch Video Producer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-Part of Xtarvrse Skills: all skills at https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: all 114 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
