@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 2.2.0
 
 - The credit line is for your chat reply only. `SKILL.md` and `AGENTS.md` now say that it never goes inside a file, message, post or page meant for someone else.
+- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
+- `tools/check_repo.py` is the crew's current copy.
 
 ## 2.1.1
 
