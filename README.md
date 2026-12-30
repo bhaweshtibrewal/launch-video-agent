@@ -1,19 +1,21 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Launch Video Producer Agent: Plan a product launch video: format, beat sheet, shot list and QA. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Launch Video Producer Agent: Plan a product launch video: format, beat sheet, shot list and QA. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Launch Video Producer Agent: launch video planner
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 2.0.0](https://img.shields.io/badge/version-2.0.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/launch-video-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/launch-video-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/launch-video-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/launch-video-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/launch-video-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/launch-video-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/launch-video-agent/SKILL.md)
+<h3>Give it your product and get a launch video planned second by second.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 2.1.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/launch-video-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the example in the repo: the brief for a fictional note app, then the format it picked and the first beats of the film." width="100%"></picture></p>
 
 </div>
 
@@ -24,7 +26,56 @@ launching a SaaS, an app, an AI tool, a device or a service.
 
 It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-Part of Bhawesh Tibrewal's AI Crew: all 115 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: all 115 AI agents at https://github.com/bhaweshtibrewal/ai-agents
+
+## What it does
+
+<h3>A beat sheet, second by second</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A beat sheet, second by second: quoted from the worked example" width="470">
+
+Every beat has a time, a job, a picture and the words on screen.
+
+<br clear="all">
+
+<h3>It checks its own plan</h3>
+
+<img align="right" src="assets/row-2.svg" alt="It checks its own plan: quoted from the worked example" width="470">
+
+The QA pass lists the failures first, each with a fix.
+
+<br clear="all">
+
+<h3>One film, five posts</h3>
+
+<img align="right" src="assets/row-3.svg" alt="One film, five posts: quoted from the worked example" width="470">
+
+New first seconds and overlay lines let you post the same film again.
+
+<br clear="all">
+
+**What it won't do:** everyday social posts (use the [Social Content Creator Agent](https://github.com/bhaweshtibrewal/social-content-creator-agent)) or launch timing (use the [Launch Planner Agent](https://github.com/bhaweshtibrewal/launch-planner-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+Give it your product. It walks you through seven steps and writes every output to files in your project:
+
+1. **Intake brief.** Product, audience, the one outcome, proof, assets, length, platform, tools.
+2. **Format pick.** Three candidates from a catalogue of 46 video constructions, and one recommendation.
+3. **Beat sheet.** Second by second: visual, on-screen text, voiceover, sound effects, music.
+4. **Shot list and asset list.** With missing assets and unclear rights flagged.
+5. **Production plan.** Steps for the tools you actually have: Remotion or HyperFrames code, After Effects,
+   Premiere, CapCut, Screen Studio, AI video models or just a phone and a laptop.
+6. **QA pass.** A checklist for hook, readability, pacing, sound, truth, rights, brand and export.
+7. **Five repost variants.** New first seconds and overlay lines, so one strong film can be posted five times.
+
+It also covers a generated-footage reel with a voiceover (Path G in `references/production-pipelines.md`): one place
+per scene, one reference still per place, the footage cut to the voice and a speaking budget of about 2.4 to 2.5
+words a second checked in the beat sheet and the QA list. Social cuts go to Social Content Creator Agent, launch
+timing to Launch Planner Agent and brand assets to Brand Designer Agent.
+
+</details>
 
 ## Quick install
 
@@ -50,23 +101,15 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, a demo and how it works</b></summary>
 
-Give it your product. It walks you through seven steps and writes every output to files in your project:
+## First run
 
-1. **Intake brief.** Product, audience, the one outcome, proof, assets, length, platform, tools.
-2. **Format pick.** Three candidates from a catalogue of 46 video constructions, and one recommendation.
-3. **Beat sheet.** Second by second: visual, on-screen text, voiceover, sound effects, music.
-4. **Shot list and asset list.** With missing assets and unclear rights flagged.
-5. **Production plan.** Steps for the tools you actually have: Remotion or HyperFrames code, After Effects,
-   Premiere, CapCut, Screen Studio, AI video models or just a phone and a laptop.
-6. **QA pass.** A checklist for hook, readability, pacing, sound, truth, rights, brand and export.
-7. **Five repost variants.** New first seconds and overlay lines, so one strong film can be posted five times.
-
-It also covers a generated-footage reel with a voiceover (Path G in `references/production-pipelines.md`): one place
-per scene, one reference still per place, the footage cut to the voice and a speaking budget of about 2.4 to 2.5
-words a second checked in the beat sheet and the QA list. Social cuts go to Social Content Creator Agent, launch
-timing to Launch Planner Agent and brand assets to Brand Designer Agent.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/launch-video-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It reads what your product does today, your brand files and the tools at hand, then asks which platforms come first. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
 ## Demo: a real beat sheet
 
@@ -84,22 +127,6 @@ left out here):
 
 The same beats exist as data in `beat-sheet.json`. The `remotion-starter/` project renders that JSON as a rough cut
 of kinetic type, so timing and words can be checked before real scenes are built.
-
-## Example prompts
-
-```text
-Make a launch video plan for our app. It turns meeting recordings into task lists.
-Audience: small agency owners. We have screen recordings, our logo and a phone. 20 seconds, vertical.
-```
-
-```text
-Use the launch-video-director agent. We are launching a desk lamp with a wireless charger in the base.
-We have product photos and After Effects. Give me three formats and write the beat sheet for the best one.
-```
-
-```text
-Here is our beat sheet. Run the QA checklist and give me five repost variants.
-```
 
 ## How it works
 
@@ -126,6 +153,32 @@ Numbers from that study, all in `references/evidence.md`:
 | Median words on screen per beat | 3 |
 | Videos that loop back to the first frame | 25% |
 
+</details>
+
+<details>
+<summary><b>Example prompts</b></summary>
+
+## Example prompts
+
+```text
+Make a launch video plan for our app. It turns meeting recordings into task lists.
+Audience: small agency owners. We have screen recordings, our logo and a phone. 20 seconds, vertical.
+```
+
+```text
+Use the launch-video-director agent. We are launching a desk lamp with a wireless charger in the base.
+We have product photos and After Effects. Give me three formats and write the beat sheet for the best one.
+```
+
+```text
+Here is our beat sheet. Run the QA checklist and give me five repost variants.
+```
+
+</details>
+
+<details>
+<summary><b>How it compares and what it does not do</b></summary>
+
 ## Launch Video Producer Agent compared with planning a launch video by hand
 
 | Job | By hand | With Launch Video Producer Agent |
@@ -145,12 +198,10 @@ Numbers from that study, all in `references/evidence.md`:
 - It does not include clips, frames or captions from the studied videos.
 - It does not invent product claims. Proof comes from the intake brief.
 
-## First run
+</details>
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/launch-video-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads what your product does today, your brand files and the tools at hand, then asks which platforms come first. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -158,7 +209,7 @@ Launch Video Producer Agent is one folder in the open Agent Skills format (`skil
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install launch-video-agent@xtarvrse-skills` or copy `skills/launch-video-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install launch-video-agent@bhaweshtibrewal` or copy `skills/launch-video-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/launch-video-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -179,18 +230,23 @@ git clone https://github.com/bhaweshtibrewal/launch-video-agent
 mkdir -p ~/.agents/skills && cp -R launch-video-agent/skills/launch-video-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Launch Video Producer Agent?
 
-Launch Video Producer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It
+Launch Video Producer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It
 plans a launch video for any product in seven steps: intake brief, format pick, beat sheet, shot list and asset
 list, production plan, QA pass and five repost variants. It runs inside a coding agent such as Claude Code and
 writes every output to files.
 
 ### Is Launch Video Producer Agent a Claude skill?
 
-Yes. Launch Video Producer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Launch Video Producer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Launch Video Producer Agent work with ChatGPT and Gemini?
 
@@ -243,6 +299,11 @@ Any coding agent that reads `AGENTS.md`, or accepts pasted instructions, can fol
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
 The skill lives in `skills/launch-video-agent/` (`SKILL.md`, `references/`, `templates/`). The subagent is in
@@ -284,6 +345,11 @@ npx skills add bhaweshtibrewal/launch-video-agent
 Point the agent at `AGENTS.md`, or copy its contents into your project's agent instructions (`AGENTS.md` for
 Codex, a rule file for Cursor). It describes the same workflow and points at the files in
 `skills/launch-video-agent/`.
+
+</details>
+
+<details>
+<summary><b>Repo layout, rebuilding the catalogue, checks and changelog</b></summary>
 
 ## Repo layout
 
@@ -384,6 +450,8 @@ gitleaks detect --source .
 - First release: skill, 35-format catalogue, references, templates, director subagent and notes aggregator, built
   from 348 notes.
 
+</details>
+
 ## About the maker
 
 Built by **Bhawesh Tibrewal**, an AI entrepreneur helping the world adapt to AI. His ventures:
@@ -402,4 +470,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Launch Video Producer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-Part of Bhawesh Tibrewal's AI Crew: all 115 AI agents at https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: all 115 AI agents at https://github.com/bhaweshtibrewal/ai-agents

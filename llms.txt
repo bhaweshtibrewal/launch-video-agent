@@ -2,10 +2,10 @@
 
 > Launch Video Producer Agent: launch video planner, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service). Free under Apache-2.0.
 
-Launch Video Producer Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Launch Video Producer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/launch-video-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 2.0.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 2.1.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 

@@ -1,18 +1,13 @@
 ---
 name: launch-video-agent
 description: >-
-  Plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service). Use when someone
-  asks for a launch video, product film, promo reel, demo video, teaser, explainer, trailer, launch directory video,
-  social reel or short ad for a product. Runs intake, recommends a format from a catalogue of 46 video
-  constructions, writes a second-by-second beat sheet, a shot list and an asset list, maps production to the
-  user's own tools (code renderers such as Remotion or HyperFrames, After Effects, Premiere, CapCut, Screen Studio,
-  AI video models or just a phone and a laptop), runs a QA pass and drafts five repost variants.
+  Use when someone wants a launch video, product film, promo reel, demo video, teaser, explainer, trailer, launch directory video, social reel or short ad for a product (SaaS, app, AI tool, device or service). Runs intake, recommends a format from a catalogue of 46 video constructions, writes a second-by-second beat sheet, a shot list and an asset list, maps production to the tools you have (Remotion or HyperFrames code, After Effects, Premiere, CapCut, Screen Studio, AI video models or a phone and a laptop), runs a QA pass and drafts five repost variants. Not for everyday social posts (use social-content-creator-agent) or launch timing (use launch-planner-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/launch-video-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Launch Video Producer Agent
@@ -251,8 +246,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `launch-video-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/launch-video-agent and opens a pull request that adds the
-  text to `skills/launch-video-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/launch-video-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
