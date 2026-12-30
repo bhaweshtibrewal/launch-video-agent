@@ -1,5 +1,5 @@
 {
-  "description": "Launch Video Producer Agent: launch video planner, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service). Free under Apache-2.0.",
+  "description": "Launch Video Producer Agent: launch video planner, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and helps produce launch videos for any product (SaaS, app, AI tool, device, service). Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "launch-video",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
