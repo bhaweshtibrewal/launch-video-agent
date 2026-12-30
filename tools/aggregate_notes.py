@@ -14,6 +14,9 @@ Privacy: the report never prints the "id" field, so source names and post codes
 do not leak into anything built from it. Free-text fields are counted, not copied
 in full, apart from short technique names.
 
+A line that is not a JSON object and a field of the wrong type are left out and named (file and line) on stderr.
+Exit 2 when nothing was counted: a missing path, no notes at all or only low notes without --include-low.
+
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -251,8 +254,34 @@ def technique_name(t: str) -> str:
     return name[:60]
 
 
-def load(paths: list[str]) -> tuple[list[dict], int]:
+class Stop(Exception):
+    """Nothing could be counted: exit 2 and one line that says why."""
+
+
+OBJECTS = ("hook_0_2s", "sound", "pacing", "typography")
+LISTS = ("transitions", "camera_framing", "motion_design", "techniques", "tools_guess", "structure")
+
+
+def clean(obj: dict) -> list[str]:
+    """Take out fields of the wrong type, which would crash the count or be counted letter by letter. Returns their names."""
+    wrong = [k for k in OBJECTS if obj.get(k) and not isinstance(obj[k], dict)]
+    wrong += [k for k in LISTS if obj.get(k) and not isinstance(obj[k], list)]
+    for k in wrong:
+        del obj[k]
+    if any(not isinstance(b, dict) for b in obj.get("structure") or []):
+        obj["structure"] = [b for b in obj["structure"] if isinstance(b, dict)]
+        wrong.append("a beat in structure")
+    sound = obj.get("sound") or {}
+    if sound.get("sfx_used") and not isinstance(sound["sfx_used"], list):
+        del sound["sfx_used"]
+        wrong.append("sfx_used")
+    return wrong
+
+
+def load(paths: list[str], notes: list[str] | None = None) -> tuple[list[dict], int]:
+    """(notes, bad lines). What was left out is added to notes as "file:line: reason"."""
     rows, bad = [], 0
+    notes = [] if notes is None else notes
     files: list[pathlib.Path] = []
     for p in paths:
         pp = pathlib.Path(p).expanduser()
@@ -260,18 +289,27 @@ def load(paths: list[str]) -> tuple[list[dict], int]:
             files.extend(sorted(pp.glob("*.jsonl")))
         elif pp.is_file():
             files.append(pp)
+        else:
+            raise Stop(f"{p} does not exist")
     seen = set()
     for f in files:
-        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = f.read_bytes()
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
+        for no, line in enumerate(text.split("\n"), 1):
             line = line.strip()
             if not line:
                 continue
             try:
                 obj = json.loads(line)
             except json.JSONDecodeError:
+                obj = None
+            if not isinstance(obj, dict):
                 bad += 1
+                notes.append(f"{f.name}:{no}: not a JSON object, line left out")
                 continue
-            key = obj.get("id") or json.dumps(obj, sort_keys=True)[:200]
+            for field in clean(obj):
+                notes.append(f"{f.name}:{no}: {field} has the wrong type, field left out")
+            key = str(obj.get("id") or "") or json.dumps(obj, sort_keys=True)[:200]
             if key in seen:  # the same reel noted twice counts once
                 continue
             seen.add(key)
@@ -519,11 +557,22 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=40)
     ap.add_argument("--include-low", action="store_true", help="count low-confidence notes at half weight instead of excluding them")
     args = ap.parse_args()
-    rows, bad = load(args.inputs)
-    if not rows:
-        print("No notes found.", file=sys.stderr)
-        return 1
-    agg = aggregate(rows, args.top, include_low=args.include_low)
+    left_out: list[str] = []
+    try:
+        for out in filter(None, (args.out, args.json)):
+            if pathlib.Path(out).exists() and any(pathlib.Path(out).samefile(i) for i in args.inputs if pathlib.Path(i).exists()):
+                raise Stop(f"{out} is one of the inputs: choose another file")
+        rows, bad = load(args.inputs, left_out)
+        for line in left_out:
+            print(line, file=sys.stderr)
+        if not rows:
+            raise Stop("no notes found")
+        agg = aggregate(rows, args.top, include_low=args.include_low)
+        if not agg["reels"]:
+            raise Stop(f"all {len(rows)} notes are low confidence (count them with --include-low)")
+    except (Stop, OSError) as e:
+        print(f"aggregate_notes: nothing was counted: {e}", file=sys.stderr)
+        return 2
     agg["bad_lines"] = bad
     md = to_markdown(agg)
     if args.out:

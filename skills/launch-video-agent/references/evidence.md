@@ -112,3 +112,6 @@ alone. 316 distinct raw archetype names and 1,378 distinct technique names were 
 
 `tools/aggregate_notes.py` reads a folder of notes (one JSON object per line) and prints these counts.
 See README.md, section "Rebuilding the catalogue".
+
+It counts words, so a family can be wrong when a note uses a word in another sense. It cannot tell if a note
+describes the video well. It names lines and fields it left out, but the exit code is 0 as long as one note was counted.

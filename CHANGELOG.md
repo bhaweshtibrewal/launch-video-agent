@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.1
+
+Fixes to `tools/aggregate_notes.py`. The skill itself is unchanged.
+
+- Fixed: a line in the notes that is a list instead of an object crashed the count. It is left out and named with its file and line.
+- Fixed: a field of the wrong type crashed the count or was counted letter by letter. The field is left out and named.
+- Fixed: a path that does not exist was skipped without a word when another path had notes. That is now exit 2.
+- Fixed: a set with only low-confidence notes gave a report full of zeros. That is now exit 2. No notes at all is exit 2 too (it was 1).
+- Fixed: the first note was lost in a file with a byte order mark.
+- `--out` and `--json` refuse to replace one of the input files.
+
 ## 2.3.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

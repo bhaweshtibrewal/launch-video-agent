@@ -47,6 +47,6 @@ def test_ids_never_printed():
         assert not any(i in text for i in IDS)
 
 
-def test_no_notes_exits_1():
+def test_no_notes_exits_2():
     with tempfile.TemporaryDirectory() as d:
-        assert _run(d).returncode == 1
+        assert _run(d).returncode == 2
