@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Launch Video Producer Agent: Plan a product launch video: format, beat sheet, shot list and QA. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Launch Video Producer Agent: Give it your product and get a launch video planned second by second. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Launch Video Producer Agent: launch video planner
