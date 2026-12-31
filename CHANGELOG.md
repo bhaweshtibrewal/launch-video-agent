@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.2
+
+- The page has a new title: "Launch Video Producer: the full plan for your launch video, shot by shot". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## 2.3.1
 
 Fixes to `tools/aggregate_notes.py`. The skill itself is unchanged.
