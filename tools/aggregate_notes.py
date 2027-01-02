@@ -130,7 +130,7 @@ TOOL_FAMILY_LIST = [
 
 ENDING_FAMILY_LIST = [
     ("comment keyword ask", ["comment", "keyword"]),
-    ("logo or wordmark", ["logo", "wordmark", "lockup", "end card", "endcard"]),
+    ("logo or wordmark", [r"\b(?<!no )logo(?![a-z])", "wordmark", "lockup", r"\b(?<!no )end card", r"\b(?<!no )endcard"]),
     ("URL or button", [r"\b(?<!no )url", r"\.com", "button", r"\b(?<!no )link"]),
     ("no end card", ["none", "no cta", "no end card", "no ending", "no logo", "stare", "cut to black", "abrupt", "just ends", "freeze"]),
     ("tagline or promise card", ["tagline", "promise", "line card", "slogan"]),
@@ -220,6 +220,16 @@ SOUND_FAMILIES = ["music", "voiceover", "sfx", "mix", "silent"]
 RHYTHMS = ["steady", "accelerating", "slow-build", "pulse"]
 
 
+def sound_family(st: str) -> str:
+    """One sound family. A value naming two families ("music + sfx") or saying "mix" is a mix."""
+    if st in SOUND_FAMILIES:
+        return st
+    hits = [k for k in SOUND_FAMILIES if k in st]
+    if "mix" in hits or len(hits) > 1:
+        return "mix"
+    return hits[0] if hits else "unknown"
+
+
 def lower(x) -> str:
     return x.lower() if isinstance(x, str) else ""
 
@@ -278,10 +288,8 @@ def clean(obj: dict) -> list[str]:
     return wrong
 
 
-def load(paths: list[str], notes: list[str] | None = None) -> tuple[list[dict], int]:
-    """(notes, bad lines). What was left out is added to notes as "file:line: reason"."""
-    rows, bad = [], 0
-    notes = [] if notes is None else notes
+def note_files(paths: list[str]) -> list[pathlib.Path]:
+    """Every notes file the inputs name: a file as given, a folder as its *.jsonl files."""
     files: list[pathlib.Path] = []
     for p in paths:
         pp = pathlib.Path(p).expanduser()
@@ -291,6 +299,14 @@ def load(paths: list[str], notes: list[str] | None = None) -> tuple[list[dict], 
             files.append(pp)
         else:
             raise Stop(f"{p} does not exist")
+    return files
+
+
+def load(paths: list[str], notes: list[str] | None = None) -> tuple[list[dict], int]:
+    """(notes, bad lines). What was left out is added to notes as "file:line: reason"."""
+    rows, bad = [], 0
+    notes = [] if notes is None else notes
+    files = note_files(paths)
     seen = set()
     for f in files:
         raw = f.read_bytes()
@@ -309,7 +325,7 @@ def load(paths: list[str], notes: list[str] | None = None) -> tuple[list[dict], 
                 continue
             for field in clean(obj):
                 notes.append(f"{f.name}:{no}: {field} has the wrong type, field left out")
-            key = str(obj.get("id") or "") or json.dumps(obj, sort_keys=True)[:200]
+            key = str(obj.get("id") or "") or json.dumps(obj, sort_keys=True)
             if key in seen:  # the same reel noted twice counts once
                 continue
             seen.add(key)
@@ -406,11 +422,11 @@ def aggregate(rows: list[dict], top: int, include_low: bool = False) -> dict:
             tool_fam[tf] += w
         s = r.get("sound") or {}
         st = lower(s.get("type")).strip()
-        sound_type[next((k for k in SOUND_FAMILIES if k == st), next((k for k in SOUND_FAMILIES if k in st), "unknown"))] += w
+        sound_type[sound_family(st)] += w
         for x in s.get("sfx_used") or []:
             sfx[lower(x)[:40]] += w
         p = r.get("pacing") or {}
-        rh = lower(p.get("rhythm"))
+        rh = re.sub(r"[\s_]+", "-", lower(p.get("rhythm")))
         rhythm[next((k for k in RHYTHMS if k in rh), "other")] += w
         for key, store in (("scene_changes_per_10s", scpt), ("hard_cuts", cuts)):
             try:
@@ -438,7 +454,7 @@ def aggregate(rows: list[dict], top: int, include_low: bool = False) -> dict:
         for k in ends:
             ending[k] += w
         lp = lower(r.get("loop")).strip()
-        if lp and not lp.startswith(("no", "weak")) and "not" not in lp[:12]:
+        if lp and not lp.startswith(("no", "weak")) and not re.search(r"\bnot\b", lp[:12]):
             loop_yes += w
 
     def stats(v):
@@ -449,7 +465,8 @@ def aggregate(rows: list[dict], top: int, include_low: bool = False) -> dict:
     def mc(c, n=None):
         return [(k, round(v, 2)) for k, v in c.most_common(n)]
 
-    tt = sum(trans_primary.values()) or 1
+    uses = sum(trans_primary.values())
+    tt = uses or 1
     out.update({
         "weighted_notes": round(wsum, 2),
         "archetype_primary_family": mc(arch_primary),
@@ -462,7 +479,7 @@ def aggregate(rows: list[dict], top: int, include_low: bool = False) -> dict:
         "hook_families": mc(hook_fam),
         "transition_primary_family": mc(trans_primary),
         "transition_families": mc(trans_multi),
-        "transition_uses": round(tt, 2),
+        "transition_uses": round(uses, 2),
         "transition_unmatched_share": round(trans_primary.get("unmatched", 0) / tt, 4),
         "transition_unmatched_examples": trans_unmatched.most_common(top),
         "camera_top": mc(cam, top),
@@ -560,7 +577,7 @@ def main() -> int:
     left_out: list[str] = []
     try:
         for out in filter(None, (args.out, args.json)):
-            if pathlib.Path(out).exists() and any(pathlib.Path(out).samefile(i) for i in args.inputs if pathlib.Path(i).exists()):
+            if pathlib.Path(out).exists() and any(pathlib.Path(out).samefile(f) for f in note_files(args.inputs)):
                 raise Stop(f"{out} is one of the inputs: choose another file")
         rows, bad = load(args.inputs, left_out)
         for line in left_out:

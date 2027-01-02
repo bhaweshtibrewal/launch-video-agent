@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/launch-video-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "2.3.2"
+  version: "2.3.3"
 ---
 
 # Launch Video Producer Agent
