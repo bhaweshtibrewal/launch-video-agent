@@ -1,6 +1,6 @@
 # Launch Video Producer Agent
 
-> Launch Video Producer Agent: launch video planner, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Give it your product and get a launch video planned second by second. Runs intake, recommends a format from a catalogue of 46 video constructions, writes a second-by-second beat sheet, a shot list and an asset list, maps production to the tools you have (Remotion or HyperFrames code, After Effects, Premiere, CapCut, Screen Studio, AI video models or a phone and a laptop), runs a QA pass and drafts five repost variants. Free under Apache-2.0.
+> Launch Video Producer Agent: launch video planner, an AI agent skill for any AI assistant or agent. Give it your product and get a launch video planned second by second. Runs intake, recommends a format from a catalogue of 46 video constructions, writes a second-by-second beat sheet, a shot list and an asset list, maps production to the tools you have (Remotion or HyperFrames code, After Effects, Premiere, CapCut, Screen Studio, AI video models or a phone and a laptop), runs a QA pass and drafts five repost variants. Free under Apache-2.0.
 
 Launch Video Producer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/launch-video-agent. Apache-2.0. See NOTICE.
@@ -9,9 +9,9 @@ Licence: Apache-2.0. Version: 2.3.3. The skill file is the source of truth for t
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/launch-video-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/launch-video-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -47,7 +47,7 @@ Licence: Apache-2.0. Version: 2.3.3. The skill file is the source of truth for t
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/launch-video-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/launch-video-agent` then `/plugin install launch-video-agent@launch-video-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/launch-video-agent` then `/plugin install launch-video-agent@launch-video-agent`
 
 ## Optional
 

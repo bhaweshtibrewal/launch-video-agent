@@ -7,11 +7,11 @@
 
 # Launch Video Producer: the full plan for your launch video, shot by shot
 
-Launch video planner: an AI agent skill for Claude, ChatGPT and Gemini. Works in Claude Code, Codex, Cursor and GitHub Copilot too.
+Launch video planner: an AI agent skill for any AI assistant or agent.
 
 <h3>Give it your product and get a launch video planned second by second.</h3>
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 2.3.2" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/launch-video-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 2.3.3" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/launch-video-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -24,7 +24,7 @@ brief to final QA. It picks a format from a catalogue of 46 video constructions,
 and a shot list, then maps production to the tools already on hand. It is for founders, marketers and developers
 launching a SaaS, an app, an AI tool, a device or a service.
 
-It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+It works in any AI assistant or agent that loads the open Agent Skills format, local agents included (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 Part of Bhawesh Tibrewal's AI Crew. See the whole crew at https://github.com/bhaweshtibrewal/ai-agents
 
@@ -83,23 +83,22 @@ timing to Launch Planner Agent and brand assets to Brand Designer Agent.
 npx skills add bhaweshtibrewal/launch-video-agent
 ```
 
-It works as a Claude Code skill and subagent, and as plain instructions for other coding agents (see `AGENTS.md`).
-The Claude Code plugin route, the manual copy and the `AGENTS.md` route are under [Install](#install).
+It works as a skill and subagent in any AI assistant or agent that loads them, and as plain instructions for any other agent (see `AGENTS.md`).
+The plugin marketplace route, the manual copy and the `AGENTS.md` route are under [Install](#install).
 
 ## Use it over MCP
 
-Load this agent, or the whole AI crew, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
-Gemini CLI and more) with the free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew).
+Load this agent, or the whole AI crew, into any AI assistant or agent that speaks MCP with the free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew).
 It runs on your own machine and checks every file against the hub catalogue.
 
 ```bash
 # this agent only
-claude mcp add launch-video -- npx -y bhaweshtibrewal-crew --only launch-video-agent
+npx -y bhaweshtibrewal-crew --only launch-video-agent
 # the whole crew
-claude mcp add crew -- npx -y bhaweshtibrewal-crew
+npx -y bhaweshtibrewal-crew
 ```
 
-Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
+Add the line as an MCP server in your assistant's settings. Setup lines for each kind of client are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
 <details>
 <summary><b>First run, a demo and how it works</b></summary>
@@ -201,34 +200,30 @@ Here is our beat sheet. Run the QA checklist and give me five repost variants.
 </details>
 
 <details>
-<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
+<summary><b>Use it with any AI assistant or agent</b></summary>
 
 ## Use it with
 
-Launch Video Producer Agent is one folder in the open Agent Skills format (`skills/launch-video-agent/SKILL.md`), so any agent that loads that format can use it as a skill. The routes below follow each tool's own docs. This repo's CI checks the format with the Agent Skills validator.
+Launch Video Producer Agent is one folder in the open Agent Skills format (`skills/launch-video-agent/SKILL.md`), so any AI assistant or agent that loads that format can use it as a skill. This repo's CI checks the format with the Agent Skills validator.
 
-| Where | How to add it | Docs |
-|---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install launch-video-agent@bhaweshtibrewal` or copy `skills/launch-video-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
-| Claude apps (web, desktop, mobile) | Zip `skills/launch-video-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
-| ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
-| ChatGPT (other plans) | Add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file | n/a |
-| Gemini app (web, Mac, mobile; 18 or over) | Upload `SKILL.md`, the folder or a `.zip` of it on the Skills page | [Skills for Gemini Apps](https://support.google.com/gemini/answer/17094296) |
-| Codex (CLI, IDE extension, app) | Copy the folder into `.agents/skills/` in the repo or `~/.agents/skills/` | [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
-| Antigravity and Gemini CLI | Copy the folder into `.agents/skills/` in the workspace or `~/.agents/skills/` | [Antigravity skills](https://antigravity.google/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) |
-| Cursor (now Grok Build) | Copy the folder into `.agents/skills/` or `~/.cursor/skills/` | [Skills](https://docs.grok.com/build/agents-window/skills) |
-| GitHub Copilot (VS Code, CLI, cloud agent, JetBrains) | Copy the folder into `.github/skills/`, `.agents/skills/` or `~/.copilot/skills/` | [About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Windsurf (now Devin Desktop) | Copy the folder into `.agents/skills/` or `~/.agents/skills/` | [Skills](https://docs.devin.ai/desktop/cascade/skills) |
-| OpenCode, goose and other local agents | Copy the folder into `.agents/skills/` or `~/.agents/skills/`; on a local model run `ollama launch opencode` | [OpenCode skills](https://opencode.ai/docs/skills/), [goose skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills), [Ollama](https://docs.ollama.com/integrations) |
-| Any other agent | Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions | [AGENTS.md](https://agents.md) |
+| Where you work | How to add it |
+| --- | --- |
+| A coding agent that loads skills | Copy `skills/launch-video-agent/` into `.agents/skills/` in the project or `~/.agents/skills/` for every project, or into the skills folder your agent's docs name |
+| An assistant with a plugin marketplace | `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install launch-video-agent@bhaweshtibrewal` |
+| A chat assistant that takes skill uploads | Upload the folder, a `.zip` of it (ready on the [latest release](https://github.com/bhaweshtibrewal/launch-video-agent/releases/latest)) or `SKILL.md` as a skill, with code execution on where it asks |
+| A chat assistant without skills | Add `SKILL.md` to a project and ask it to follow the file |
+| Any assistant that speaks MCP | Add `npx -y bhaweshtibrewal-crew --only launch-video-agent` as an MCP server |
+| A local agent on a local model | Copy the folder into the agent's skills folder, the same way as a coding agent |
+| Any other agent | Point it at `AGENTS.md`, or paste `SKILL.md` into its instructions |
 
-One copy into the shared `.agents/skills/` folder serves Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode and goose:
+One copy into the shared `.agents/skills/` folder serves every agent that reads it:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/launch-video-agent
 mkdir -p ~/.agents/skills && cp -R launch-video-agent/skills/launch-video-agent ~/.agents/skills/
 ```
+
+Helper scripts run only where the agent can run code. Some hosted assistants give them no internet access.
 
 </details>
 
@@ -241,24 +236,16 @@ mkdir -p ~/.agents/skills && cp -R launch-video-agent/skills/launch-video-agent 
 
 Launch Video Producer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It
 plans a launch video for any product in seven steps: intake brief, format pick, beat sheet, shot list and asset
-list, production plan, QA pass and five repost variants. It runs inside a coding agent such as Claude Code and
+list, production plan, QA pass and five repost variants. It runs inside any coding agent and
 writes every output to files.
 
-### Is Launch Video Producer Agent a Claude skill?
+### Does Launch Video Producer Agent work with my AI assistant?
 
-Yes. Launch Video Producer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
-
-### Does Launch Video Producer Agent work with ChatGPT and Gemini?
-
-Yes. ChatGPT Business, Enterprise, Healthcare and Edu workspaces can upload it as a skill. The Gemini app (web, Mac and mobile, signed in, 18 or over) takes a `SKILL.md`, folder or `.zip` upload. On other ChatGPT plans, add `SKILL.md` to a Project (or as a skill where your plan has them) and ask it to follow the file. Every route is under [Use it with](#use-it-with).
-
-### Does Launch Video Producer Agent work with Codex, Cursor, GitHub Copilot or Gemini CLI?
-
-Yes. Each of them loads Agent Skills folders, per its own docs. Copy `skills/launch-video-agent/` into `.agents/skills/` in your project, or into `~/.agents/skills/` for every project. Cursor is now called Grok Build, and Gemini CLI is being replaced by Antigravity, which reads the same folder. Any other coding agent can follow `AGENTS.md`.
+Yes. Launch Video Producer Agent is a skill in the open Agent Skills format, so any AI assistant or agent that loads `SKILL.md` folders can use it: coding agents, chat assistants that take skill uploads and local agents. One that does not load skills can follow `AGENTS.md`. Every route is under [Use it with](#use-it-with).
 
 ### Can Launch Video Producer Agent run with a local model?
 
-Yes, through a local agent that loads skills, such as OpenCode or goose. Copy the folder into `~/.agents/skills/`, then start the agent on a local model, for example with `ollama launch opencode`.
+Yes, through any local agent that loads skills. Copy the folder into `~/.agents/skills/` (or the folder that agent's docs name), then start the agent on a local model.
 
 ### How do I plan a product launch video with AI?
 
@@ -289,12 +276,6 @@ No. It plans the video and writes production steps for the tools a team already 
 The production plan is written for the tools named in the brief: Remotion or HyperFrames code, After Effects,
 Premiere, CapCut, Screen Studio, AI video models or just a phone and a laptop.
 
-### Does it work with Codex, Cursor or other coding agents?
-
-The repo ships `AGENTS.md`, which describes the same workflow as plain instructions and points at the same files.
-Any coding agent that reads `AGENTS.md`, or accepts pasted instructions, can follow it. The skill and the
-`launch-video-director` subagent are packaged for Claude Code.
-
 ### Is Launch Video Producer Agent free?
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
@@ -310,9 +291,9 @@ The skill lives in `skills/launch-video-agent/` (`SKILL.md`, `references/`, `tem
 `agents/`. Pick one route. The plugin manifest relies on the default `skills/` and `agents/` folders. Installer
 commands change between versions, so check them against your tool's docs if one fails.
 
-### 1. Claude Code plugin marketplace
+### 1. A plugin marketplace
 
-This repo is its own marketplace (`.claude-plugin/marketplace.json`). In Claude Code:
+This repo is its own marketplace (`.claude-plugin/marketplace.json`). In an assistant with a plugin marketplace:
 
 ```text
 /plugin marketplace add bhaweshtibrewal/launch-video-agent
@@ -326,7 +307,7 @@ A local clone works too: `/plugin marketplace add ./launch-video-agent`. The plu
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/launch-video-agent launch-video-agent
-cp -R launch-video-agent/skills/launch-video-agent ~/.claude/skills/
+cp -R launch-video-agent/skills/launch-video-agent ~/.agents/skills/
 cp launch-video-agent/agents/launch-video-director.md ~/.claude/agents/   # optional subagent
 ```
 
@@ -340,10 +321,9 @@ The open skills installer looks for `SKILL.md` files in a repo (here `skills/lau
 npx skills add bhaweshtibrewal/launch-video-agent
 ```
 
-### 4. Codex, Cursor and other agents
+### 4. Any other AI assistant or agent
 
-Point the agent at `AGENTS.md`, or copy its contents into your project's agent instructions (`AGENTS.md` for
-Codex, a rule file for Cursor). It describes the same workflow and points at the files in
+Point the agent at `AGENTS.md`, or copy its contents into your project's agent instructions (`AGENTS.md`, or the rule file your agent reads). It describes the same workflow and points at the files in
 `skills/launch-video-agent/`.
 
 </details>
@@ -354,10 +334,10 @@ Codex, a rule file for Cursor). It describes the same workflow and points at the
 ## Repo layout
 
 ```text
-skills/launch-video-agent/SKILL.md         the workflow (Claude Code skill)
+skills/launch-video-agent/SKILL.md         the workflow (Agent Skills format)
 skills/launch-video-agent/references/      craft detail (formats, hooks, motion, sound, legal and more)
 skills/launch-video-agent/templates/       brief, beat sheet, shot list
-agents/launch-video-director.md            Claude Code subagent
+agents/launch-video-director.md            subagent file
 AGENTS.md                                  the same workflow for other agents
 examples/acme-notes/                       one complete filled run for a fictional product
 remotion-starter/                          minimal Remotion project that renders a beat-sheet JSON
